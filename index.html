@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Elegí tu agencia</title>
+    <meta name="theme-color" content="#0b5c8a" />
+    <script>
+      window.xPwa = !/amazonaws\.com$|(^|\.)hark\.com$/.test(location.hostname) && location.protocol !== "file:";
+      (function () {
+        if (!window.xPwa) return;
+        var links = [["manifest", "manifest.webmanifest"], ["apple-touch-icon", "icon-192.png"]];
+        for (var i = 0; i < links.length; i++) {
+          var l = document.createElement("link");
+          l.rel = links[i][0];
+          l.href = links[i][1];
+          document.head.appendChild(l);
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      .x-app { max-width: 480px; margin: 0 auto; padding: 24px 0 8px; }
+      .x-top { text-align: center; margin-bottom: 24px; }
+      .x-top img { display: block; height: 56px; width: auto; margin: 0 auto 16px; }
+      .x-top h1 { font: var(--type-title); color: var(--text-primary); margin: 0 0 6px; }
+      .x-top p { font: var(--type-body); color: var(--text-secondary); margin: 0; }
+      .x-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+      .x-list li { display: grid; gap: 4px; }
+      .x-agency {
+        display: flex; flex-direction: column; justify-content: center; gap: 4px;
+        min-height: 76px; padding: 16px 20px; border-radius: var(--r-m);
+        background: var(--fill-primary); color: var(--text-primary-on);
+        text-decoration: none; transition: transform var(--dur-quick) var(--ease-out);
+      }
+      .x-agency:active { transform: scale(0.98); }
+      .x-agency strong { font: var(--type-heading); }
+      .x-agency span { font: var(--type-label); opacity: 0.8; }
+      .x-dir {
+        align-self: start; justify-self: center; display: inline-flex; align-items: center;
+        min-height: var(--tap); padding: 0 12px; font: var(--type-small);
+        color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px;
+      }
+      .x-foot { text-align: center; font: var(--type-caption); color: var(--text-secondary); margin: 20px 0 0; }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <main class="main">
+        <div class="x-app">
+          <div class="x-top">
+            <img src="logo2.png" alt="Logo" />
+            <h1>Elegí tu agencia</h1>
+            <p>Tocá la agencia donde querés jugar.</p>
+          </div>
+          <ul class="x-list">
+            <li>
+              <a class="x-agency" href="https://luezmi.github.io/agencia-la-fortuna/">
+                <strong>Agencia La Fortuna</strong><span>Viamonte 1712 · Recoleta</span>
+              </a>
+              <a class="x-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Viamonte%201712%2C%20CABA" target="_blank" rel="noopener">Cómo llegar</a>
+            </li>
+            <li>
+              <a class="x-agency" href="https://luezmi.github.io/colorado-de-la-suerte/">
+                <strong>Agencia El Colorado de la Suerte</strong><span>Solís 176 · Congreso</span>
+              </a>
+              <a class="x-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sol%C3%ADs%20176%2C%20CABA" target="_blank" rel="noopener">Cómo llegar</a>
+            </li>
+            <li>
+              <a class="x-agency" href="https://luezmi.github.io/agencia-venezuela-2793/">
+                <strong>Agencia La Más Ganadora</strong><span>Venezuela 2793 · Balvanera</span>
+              </a>
+              <a class="x-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Venezuela%202793%2C%20CABA" target="_blank" rel="noopener">Cómo llegar</a>
+            </li>
+          </ul>
+          <p class="x-foot">Lunes a sábados de 8:00 a 20:50 · Juego responsable · Solo mayores de 18 años.</p>
+        </div>
+      </main>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      try {
+        if (window.xPwa && "serviceWorker" in navigator) {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        }
+      } catch (e) {}
+    </script>
+  </body>
+</html>
