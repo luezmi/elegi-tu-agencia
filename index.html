@@ -53,6 +53,26 @@
       .x-agency:focus-visible { outline: 3px solid #0a6fa3; outline-offset: 4px; }
       .x-agency strong { font: var(--type-heading); font-weight: 700; }
       .x-agency span { font: var(--type-label); font-weight: 600; opacity: 0.95; }
+      .x-agency { position: relative; padding-right: 104px; }
+      .x-xmas {
+        position: absolute; right: 14px; bottom: 6px; height: 80px; width: auto; max-width: 80px;
+        object-fit: contain; pointer-events: none; text-shadow: none;
+        filter: drop-shadow(0 3px 3px rgba(0, 40, 70, 0.4));
+        transform-origin: 50% 100%;
+      }
+      .x-xmas--tree { animation: x-twinkle 2.4s ease-in-out infinite; }
+      .x-xmas--wave { animation: x-wave 1.8s ease-in-out infinite; }
+      @keyframes x-twinkle {
+        0%, 100% { transform: scale(1); filter: drop-shadow(0 3px 3px rgba(0, 40, 70, 0.4)) brightness(1); }
+        50% { transform: scale(1.06); filter: drop-shadow(0 3px 3px rgba(0, 40, 70, 0.4)) brightness(1.15); }
+      }
+      @keyframes x-wave {
+        0%, 100% { transform: rotate(-5deg) translateY(0); }
+        50% { transform: rotate(5deg) translateY(-3px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-xmas--tree, .x-xmas--wave { animation: none; }
+      }
       .x-dir {
         align-self: start; justify-self: center; display: inline-flex; align-items: center;
         min-height: var(--tap); padding: 0 12px; font: var(--type-small);
@@ -74,18 +94,21 @@
             <li>
               <a class="x-agency" href="https://luezmi.github.io/agencia-la-fortuna/">
                 <strong>Agencia La Fortuna</strong><span>Viamonte 1712 · Recoleta</span>
+                <img class="x-xmas x-xmas--tree" src="xmas_arbol_s.png" alt="Árbol de Navidad" />
               </a>
               <a class="x-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Viamonte%201712%2C%20CABA" target="_blank" rel="noopener">Cómo llegar</a>
             </li>
             <li>
               <a class="x-agency" href="https://luezmi.github.io/colorado-de-la-suerte/">
                 <strong>Agencia El Colorado de la Suerte</strong><span>Solís 176 · Congreso</span>
+                <img class="x-xmas x-xmas--wave" src="xmas_duende_s.png" alt="Duende navideño saludando" />
               </a>
               <a class="x-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sol%C3%ADs%20176%2C%20CABA" target="_blank" rel="noopener">Cómo llegar</a>
             </li>
             <li>
               <a class="x-agency" href="https://luezmi.github.io/agencia-venezuela-2793/">
                 <strong>Agencia La Más Ganadora</strong><span>Venezuela 2793 · Balvanera</span>
+                <img class="x-xmas x-xmas--wave" src="xmas_papanoel_s.png" alt="Papá Noel" />
               </a>
               <a class="x-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Venezuela%202793%2C%20CABA" target="_blank" rel="noopener">Cómo llegar</a>
             </li>
