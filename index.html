@@ -80,7 +80,7 @@
       }
       .x-foot { text-align: center; font: var(--type-caption); color: var(--text-secondary); margin: 20px 0 0; }
     </style>
-  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"></head>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Elegí tu agencia"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"></head>
   <body>
     <div class="page" id="top">
       <main class="main">
@@ -134,15 +134,17 @@
 </style>
 <button id="xInst" type="button">📲 Instalar app</button>
 <p id="xApk" style="text-align:center;margin:10px 0 90px;font:600 15px system-ui"><a href="https://luezmi.github.io/elegi-tu-agencia/elegi-tu-agencia.apk" download style="color:#0a78b8">⬇ Descargar app para Android (APK)</a></p>
+<div id="xHelpIos" class="xh" style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:340px;font:16px/1.45 system-ui,sans-serif;color:#123"><b style="color:#0a78b8">Para instalarla en iPhone:</b><br>1. Abrí esta página en <b>Safari</b>.<br>2. Tocá el botón <b>Compartir</b> (el cuadrado con la flecha ⬆️) abajo.<br>3. Elegí <b>"Agregar a inicio"</b>.<br>4. Tocá <b>Agregar</b> arriba a la derecha.<br>Te queda el ícono en el iPhone y se abre como app.<button type="button" style="margin-top:14px;width:100%;padding:12px;border:0;border-radius:10px;background:#0a78b8;color:#fff;font-weight:700;font-size:16px" onclick="this.parentNode.parentNode.style.display='none'">Entendido</button></div></div>
 <div id="xHelp"><div><b>Para instalarla:</b><br>1. Abrí esta página en <b>Chrome</b>.<br>2. Tocá los tres puntitos <b>⋮</b> arriba a la derecha.<br>3. Elegí <b>"Agregar a la pantalla principal"</b> o <b>"Instalar app"</b>.<br>4. Confirmá con <b>Instalar</b> / <b>Agregar</b>.<br>Te queda el ícono en el celular.<button type="button" onclick="this.parentNode.parentNode.style.display='none'">Entendido</button></div></div>
 <script>
 (function(){var dp=null,b=document.getElementById('xInst'),h=document.getElementById('xHelp');
 var inApp=/; wv\)|Version\/[\d.]+ Chrome\/[\d.]+ Mobile/.test(navigator.userAgent)&&/; wv\)/.test(navigator.userAgent);
+var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 var standalone=inApp||matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(standalone){var a=document.getElementById('xApk');if(a)a.style.display='none';}else b.style.display='block';
+var a=document.getElementById('xApk');if(standalone||ios){if(a)a.style.display='none';}if(!standalone)b.style.display='block';if(ios&&!standalone)b.textContent='📲 Instalar en iPhone';
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
 addEventListener('appinstalled',function(){b.style.display='none';});
-b.onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;});}else{h.style.display='flex';}};})();
+b.onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;});}else if(ios){document.getElementById('xHelpIos').style.display='flex';}else{h.style.display='flex';}};})();
 </script>
 </body>
 </html>
