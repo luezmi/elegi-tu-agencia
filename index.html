@@ -125,7 +125,11 @@
         }
       } catch (e) {}
     </script>
-  <style>
+  <script>/* abrir siempre la versión más nueva de cada agencia */
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="luezmi.github.io/"]');if(!a||/\.apk$/.test(a.href))return;
+var u=a.href.split("#");u[0]=u[0].replace(/[?&]t=\d+/,"");a.href=u[0]+(u[0].indexOf("?")<0?"?":"&")+"t="+Date.now()+(u[1]?"#"+u[1]:"");},true);
+</script>
+<style>
 #xInst{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:linear-gradient(#ffd23f,#f4b400);color:#0b3d5c;font:800 17px system-ui,sans-serif;border:0;border-radius:14px;padding:14px 22px;box-shadow:0 5px 0 #b98500,0 8px 18px rgba(0,0,0,.25);display:none}
 #xInst:active{transform:translate(-50%,4px);box-shadow:0 1px 0 #b98500}
 #xHelp{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
