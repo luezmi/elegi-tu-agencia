@@ -202,7 +202,7 @@ var u=a.href.split("#");u[0]=u[0].replace(/[?&]t=\d+/,"");a.href=u[0]+(u[0].inde
   var wv = /; wv\)/.test(navigator.userAgent);
   if (!wv) {
     try {
-      if (/^android-app:\/\//.test(document.referrer)) localStorage.setItem("appVieja","1");
+      if (/^android-app:\/\//.test(document.referrer) || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)) localStorage.setItem("appVieja","1");
       if (localStorage.getItem("appVieja") != "1") return;
     } catch(e) { return; }
   }
