@@ -133,12 +133,13 @@
 #xHelp b{color:#0a78b8}#xHelp button{margin-top:14px;width:100%;padding:12px;border:0;border-radius:10px;background:#0a78b8;color:#fff;font-weight:700;font-size:16px}
 </style>
 <button id="xInst" type="button">📲 Instalar app</button>
-<p style="text-align:center;margin:10px 0 90px;font:600 15px system-ui"><a href="https://luezmi.github.io/elegi-tu-agencia/elegi-tu-agencia.apk" download style="color:#0a78b8">⬇ Descargar app para Android (APK)</a></p>
+<p id="xApk" style="text-align:center;margin:10px 0 90px;font:600 15px system-ui"><a href="https://luezmi.github.io/elegi-tu-agencia/elegi-tu-agencia.apk" download style="color:#0a78b8">⬇ Descargar app para Android (APK)</a></p>
 <div id="xHelp"><div><b>Para instalarla:</b><br>1. Abrí esta página en <b>Chrome</b>.<br>2. Tocá los tres puntitos <b>⋮</b> arriba a la derecha.<br>3. Elegí <b>"Agregar a la pantalla principal"</b> o <b>"Instalar app"</b>.<br>4. Confirmá con <b>Instalar</b> / <b>Agregar</b>.<br>Te queda el ícono en el celular.<button type="button" onclick="this.parentNode.parentNode.style.display='none'">Entendido</button></div></div>
 <script>
 (function(){var dp=null,b=document.getElementById('xInst'),h=document.getElementById('xHelp');
-var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(!standalone)b.style.display='block';
+var inApp=/; wv\)|Version\/[\d.]+ Chrome\/[\d.]+ Mobile/.test(navigator.userAgent)&&/; wv\)/.test(navigator.userAgent);
+var standalone=inApp||matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone){var a=document.getElementById('xApk');if(a)a.style.display='none';}else b.style.display='block';
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
 addEventListener('appinstalled',function(){b.style.display='none';});
 b.onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;});}else{h.style.display='flex';}};})();
