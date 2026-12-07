@@ -80,7 +80,7 @@
       }
       .x-foot { text-align: center; font: var(--type-caption); color: var(--text-secondary); margin: 20px 0 0; }
     </style>
-  </head>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"></head>
   <body>
     <div class="page" id="top">
       <main class="main">
@@ -125,5 +125,22 @@
         }
       } catch (e) {}
     </script>
-  </body>
+  <style>
+#xInst{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:linear-gradient(#ffd23f,#f4b400);color:#0b3d5c;font:800 17px system-ui,sans-serif;border:0;border-radius:14px;padding:14px 22px;box-shadow:0 5px 0 #b98500,0 8px 18px rgba(0,0,0,.25);display:none}
+#xInst:active{transform:translate(-50%,4px);box-shadow:0 1px 0 #b98500}
+#xHelp{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
+#xHelp div{background:#fff;border-radius:16px;padding:20px;max-width:340px;font:16px/1.45 system-ui,sans-serif;color:#123}
+#xHelp b{color:#0a78b8}#xHelp button{margin-top:14px;width:100%;padding:12px;border:0;border-radius:10px;background:#0a78b8;color:#fff;font-weight:700;font-size:16px}
+</style>
+<button id="xInst" type="button">📲 Instalar app</button>
+<div id="xHelp"><div><b>Para instalarla:</b><br>1. Abrí esta página en <b>Chrome</b>.<br>2. Tocá los tres puntitos <b>⋮</b> arriba a la derecha.<br>3. Elegí <b>"Agregar a la pantalla principal"</b> o <b>"Instalar app"</b>.<br>4. Confirmá con <b>Instalar</b> / <b>Agregar</b>.<br>Te queda el ícono en el celular.<button type="button" onclick="this.parentNode.parentNode.style.display='none'">Entendido</button></div></div>
+<script>
+(function(){var dp=null,b=document.getElementById('xInst'),h=document.getElementById('xHelp');
+var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!standalone)b.style.display='block';
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
+addEventListener('appinstalled',function(){b.style.display='none';});
+b.onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;});}else{h.style.display='flex';}};})();
+</script>
+</body>
 </html>
