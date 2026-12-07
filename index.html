@@ -79,6 +79,16 @@
         color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px;
       }
       .x-foot { text-align: center; font: var(--type-caption); color: var(--text-secondary); margin: 20px 0 0; }
+      .x-open {
+        align-self: flex-start; order: -1; margin-bottom: 2px; display: inline-flex; align-items: center; gap: 6px;
+        padding: 4px 10px; border-radius: 999px; background: rgba(0, 30, 55, 0.55);
+        font: var(--type-caption); font-weight: 700; color: #fff; text-shadow: none; pointer-events: none;
+      }
+      .x-open em { font-style: normal; }
+      .x-open i { width: 10px; height: 10px; border-radius: 50%; background: #e53935; box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
+      .x-open.is-open i { background: #2ecc71; box-shadow: 0 0 6px 2px rgba(46, 204, 113, 0.8); animation: x-pulse 1.6s ease-in-out infinite; }
+      @keyframes x-pulse { 50% { box-shadow: 0 0 2px 1px rgba(46, 204, 113, 0.4); } }
+      @media (prefers-reduced-motion: reduce) { .x-open.is-open i { animation: none; } }
     </style>
   <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Elegí tu agencia"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"></head>
   <body>
@@ -92,31 +102,86 @@
           </div>
           <ul class="x-list">
             <li>
-              <a class="x-agency" href="https://luezmi.github.io/agencia-la-fortuna/">
+              <a class="x-agency" href="https://luezmi.github.io/agencia-la-fortuna/" data-ag="fortuna">
+                <b class="x-open" aria-live="polite"><i></i><em>…</em></b>
                 <strong>Agencia La Fortuna</strong><span>Viamonte 1712 · Recoleta</span>
                 <img class="x-xmas x-xmas--tree" src="xmas_arbol_s.png" alt="Árbol de Navidad" />
               </a>
               <a class="x-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Viamonte%201712%2C%20CABA" target="_blank" rel="noopener">Cómo llegar</a>
             </li>
             <li>
-              <a class="x-agency" href="https://luezmi.github.io/colorado-de-la-suerte/">
+              <a class="x-agency" href="https://luezmi.github.io/colorado-de-la-suerte/" data-ag="colorado">
+                <b class="x-open" aria-live="polite"><i></i><em>…</em></b>
                 <strong>Agencia El Colorado de la Suerte</strong><span>Solís 176 · Congreso</span>
                 <img class="x-xmas x-xmas--wave" src="xmas_duende_s.png" alt="Duende navideño saludando" />
               </a>
               <a class="x-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sol%C3%ADs%20176%2C%20CABA" target="_blank" rel="noopener">Cómo llegar</a>
             </li>
             <li>
-              <a class="x-agency" href="https://luezmi.github.io/agencia-venezuela-2793/">
+              <a class="x-agency" href="https://luezmi.github.io/agencia-venezuela-2793/" data-ag="venezuela">
+                <b class="x-open" aria-live="polite"><i></i><em>…</em></b>
                 <strong>Agencia La Más Ganadora</strong><span>Venezuela 2793 · Balvanera</span>
                 <img class="x-xmas x-xmas--wave" src="xmas_papanoel_s.png" alt="Papá Noel" />
               </a>
               <a class="x-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Venezuela%202793%2C%20CABA" target="_blank" rel="noopener">Cómo llegar</a>
             </li>
           </ul>
-          <p class="x-foot">Lunes a sábados de 8:00 a 20:50 · Juego responsable · Solo mayores de 18 años.</p>
+          <p class="x-foot">Lunes a sábados de 8:00 a 20:50 · El Colorado abre domingos con Turfito · Juego responsable · Solo mayores de 18 años.</p>
         </div>
       </main>
     </div>
+    <script>
+      // Puntito Abierto/Cerrado: lun a sáb 8:00–20:50 (hora Argentina), feriados cerrado.
+      // Colorado: domingos y feriados con Turfito, según DOMINGO/FERIADO_TURF de su página.
+      (function () {
+        var FERIADOS = { "2026-12-08": 1 };
+        var COL = { dom: null, fer: null };
+        function nowBA() {
+          try {
+            var p = {};
+            new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+              .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+            var d = new Date(Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute));
+            if (!isNaN(d)) return d;
+          } catch (e) {}
+          return new Date(Date.now() - 3 * 3600 * 1000);
+        }
+        function hm(s) { var p = String(s || "").split(":"); return +p[0] * 60 + (+p[1] || 0); }
+        function isOpen(ag) {
+          var d = nowBA(), k = d.toISOString().slice(0, 10), m = d.getUTCHours() * 60 + d.getUTCMinutes();
+          if (ag === "colorado") {
+            var t = d.getUTCDay() === 0 ? COL.dom : (FERIADOS[k] ? COL.fer : null);
+            if (t && t.fecha === k && t.hipodromo) return m >= hm(t.desde) && m <= hm(t.hasta);
+          }
+          if (d.getUTCDay() === 0 || FERIADOS[k]) return false;
+          return m >= 480 && m < 1250;
+        }
+        function paint() {
+          Array.prototype.forEach.call(document.querySelectorAll(".x-agency[data-ag]"), function (a) {
+            var b = a.querySelector(".x-open"); if (!b) return;
+            var o = isOpen(a.getAttribute("data-ag"));
+            b.classList.toggle("is-open", o);
+            b.querySelector("em").textContent = o ? "Abierto" : "Cerrado";
+          });
+        }
+        function grab(src, name) {
+          var m = src.match(new RegExp(name + "\\s*=\\s*(\\{[^}]*\\})"));
+          if (!m) return null;
+          try { return Function("return " + m[1])(); } catch (e) { return null; }
+        }
+        paint();
+        setInterval(paint, 60000);
+        try {
+          fetch("https://luezmi.github.io/colorado-de-la-suerte/?t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.text(); })
+            .then(function (h) {
+              COL.dom = grab(h, "DOMINGO"); COL.fer = grab(h, "FERIADO_TURF");
+              var f = grab(h, "FERIADOS"); if (f) for (var k in f) FERIADOS[k] = 1;
+              paint();
+            }).catch(function () {});
+        } catch (e) {}
+      })();
+    </script>
     <script src="hark.js"></script>
     <script>
       try {
