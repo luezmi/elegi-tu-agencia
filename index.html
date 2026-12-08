@@ -180,7 +180,7 @@
               COL.dom = grab(h, "DOMINGO"); COL.fer = grab(h, "FERIADO_TURF");
               var f = grab(h, "FERIADOS"); if (f) for (var k in f) FERIADOS[k] = 1;
               try {
-                var j = h.split('id="x-carreras-data">')[1].split("</script>")[0];
+                var j = h.split('id="x-carreras-data">')[1].split("<\/script>")[0];
                 var hs = (JSON.parse(j) || {}).hipodromos || {};
                 for (var q in hs) {
                   var x = hs[q]; if (!x || !x.fecha || !x.carreras) continue;
