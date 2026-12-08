@@ -281,7 +281,11 @@ var u=a.href.split("#");u[0]=u[0].replace(/[?&]t=\d+/,"");a.href=u[0]+(u[0].inde
   if (document.body) show(); else document.addEventListener("DOMContentLoaded", show);
 })();
 </script>
-<style>
+<script id="x-soc-chrome">(function(){var UA=navigator.userAgent;if(!/Android/i.test(UA))return;
+if(!/FBAN|FBAV|FB_IAB|Instagram|Barcelona|Threads|TikTok|musical_ly|Line\/|Twitter/i.test(UA))return;
+try{if(sessionStorage.getItem("xSocTried"))return;sessionStorage.setItem("xSocTried","1");}catch(e){}
+var u=location.href.replace(/^https?:\/\//,"");
+location.href="intent://"+u+"#Intent;scheme=https;package=com.android.chrome;end";})();</script><style>
 #xInst{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:linear-gradient(#ffd23f,#f4b400);color:#0b3d5c;font:800 17px system-ui,sans-serif;border:0;border-radius:14px;padding:14px 22px;box-shadow:0 5px 0 #b98500,0 8px 18px rgba(0,0,0,.25);display:none}
 #xInst:active{transform:translate(-50%,4px);box-shadow:0 1px 0 #b98500}
 #xHelp{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
