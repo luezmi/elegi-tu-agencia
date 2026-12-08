@@ -433,6 +433,9 @@ var u=a.href.split("#");u[0]=u[0].replace(/[?&]t=\d+/,"");a.href=u[0]+(u[0].inde
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>';
     b.onclick=function(){ try{ElegiApp.close()}catch(e){} };
     document.body.appendChild(b);
+    // Lucas 08/12 20:54: la cruz va debajo del listón rojo (x-ticker)
+    function pos(){var t=document.querySelector(".x-ticker");var y=t?(t.getBoundingClientRect().bottom+(window.pageYOffset||0)):0;b.style.top=(y>0?Math.round(y+10):12)+"px"}
+    pos();setTimeout(pos,300);setTimeout(pos,1500);window.addEventListener("load",pos);window.addEventListener("resize",pos);
   }
   if(document.body) add(); else document.addEventListener("DOMContentLoaded",add);
 })();
