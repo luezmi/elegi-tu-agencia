@@ -277,6 +277,49 @@ var u=a.href.split("#");u[0]=u[0].replace(/[?&]t=\d+/,"");a.href=u[0]+(u[0].inde
   if (document.body) show(); else document.addEventListener("DOMContentLoaded", show);
 })();
 </script>
+<!-- x-agdef: agencia predeterminada -->
+<style id="x-agdef-css">
+.x-def{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;font:600 15px/1.2 system-ui,sans-serif;color:#0a4f7a;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.x-def input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:2.5px solid #0a78b8;border-radius:6px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.x-def input:checked{background:#0a78b8}
+.x-def input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.x-def.on{color:#0a78b8}
+.x-defmsg{text-align:center;font:600 14px/1.3 system-ui,sans-serif;color:#0a4f7a;background:#e6f4fc;border-radius:12px;padding:10px 12px;margin:0 0 14px}
+</style>
+<script>
+(function(){
+  var K="agDefault";
+  function get(){try{return localStorage.getItem(K)||""}catch(e){return ""}}
+  function set(v){try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch(e){}}
+  var links={};
+  Array.prototype.forEach.call(document.querySelectorAll(".x-agency[data-ag]"),function(a){links[a.getAttribute("data-ag")]=a.href.split("?")[0];});
+  // Abrir directo la agencia predeterminada al entrar (no al volver con la flecha)
+  var cur=get(), q=location.search||"", ref=document.referrer||"";
+  var volviendo=/[?&]elegir/.test(q)||/luezmi\.github\.io\/(agencia-|colorado-)/.test(ref);
+  var ya=false; try{ya=sessionStorage.getItem("agDefGo")==="1"}catch(e){}
+  if(cur&&links[cur]&&!volviendo&&!ya){
+    try{sessionStorage.setItem("agDefGo","1")}catch(e){}
+    location.replace(links[cur]+"?t="+Date.now());
+    return;
+  }
+  function paint(){
+    var c=get();
+    Array.prototype.forEach.call(document.querySelectorAll(".x-def"),function(l){
+      var on=l.getAttribute("data-ag")===c; l.querySelector("input").checked=on; l.classList.toggle("on",on);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".x-agency[data-ag]"),function(a){
+    var ag=a.getAttribute("data-ag"), li=a.parentNode;
+    var l=document.createElement("label"); l.className="x-def"; l.setAttribute("data-ag",ag);
+    l.innerHTML='<input type="checkbox" aria-label="Agencia predeterminada"><span>Mi agencia predeterminada</span>';
+    l.querySelector("input").addEventListener("change",function(){ set(this.checked?ag:""); paint(); });
+    a.insertAdjacentElement("afterend",l);
+  });
+  var list=document.querySelector(".x-list");
+  if(list){var p=document.createElement("p");p.className="x-defmsg";p.textContent="Tildá tu agencia y la app se abre directo ahí. Destildala cuando quieras jugar en otra.";list.parentNode.insertBefore(p,list);}
+  paint();
+})();
+</script>
 <script id="x-soc-chrome">(function(){var UA=navigator.userAgent;if(!/Android/i.test(UA))return;
 if(!(/FBAN|FBAV|FB_IAB|Instagram|Barcelona|Threads|TikTok|musical_ly|Line\/|Twitter/i.test(UA)||(/; wv\)/.test(UA)&&!window.ElegiApp)))return;
 try{if(sessionStorage.getItem("xSocTried"))return;sessionStorage.setItem("xSocTried","1");}catch(e){}
