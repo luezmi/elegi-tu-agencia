@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08 14:20",
+ "actualizado": "2026-12-08 14:31",
  "dias": [
   {
    "fecha": "2026-12-08",
@@ -13,6 +13,16 @@
   },
   {
    "fecha": "2026-12-10",
+   "hora": "14:30",
+   "hipodromo": "La Plata"
+  },
+  {
+   "fecha": "2026-12-15",
+   "hora": "14:00",
+   "hipodromo": "La Plata"
+  },
+  {
+   "fecha": "2026-12-17",
    "hora": "14:30",
    "hipodromo": "La Plata"
   }
