@@ -256,6 +256,8 @@ var u=a.href.split("#");u[0]=u[0].replace(/[?&]t=\d+/,"");a.href=u[0]+(u[0].inde
 (function(){
   try { sessionStorage.removeItem("updHide"); localStorage.removeItem("updHide"); } catch(e) {}
   var LATEST = 8;
+  var SOC = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Barcelona|Threads|TikTok|musical_ly|Line\/|Twitter/i.test(navigator.userAgent);
+  if (SOC) return;
   var wv = /; wv\)/.test(navigator.userAgent);
   if (!wv) {
     try {
@@ -292,7 +294,7 @@ var u=a.href.split("#");u[0]=u[0].replace(/[?&]t=\d+/,"");a.href=u[0]+(u[0].inde
 <div id="xHelp"><div><b>Para instalarla:</b><br>1. Abrí esta página en <b>Chrome</b>.<br>2. Tocá los tres puntitos <b>⋮</b> arriba a la derecha.<br>3. Elegí <b>"Agregar a la pantalla principal"</b> o <b>"Instalar app"</b>.<br>4. Confirmá con <b>Instalar</b> / <b>Agregar</b>.<br>Te queda el ícono en el celular.<button type="button" onclick="this.parentNode.parentNode.style.display='none'">Entendido</button></div></div>
 <script>
 (function(){var dp=null,b=document.getElementById('xInst'),h=document.getElementById('xHelp');
-var inApp=/; wv\)|Version\/[\d.]+ Chrome\/[\d.]+ Mobile/.test(navigator.userAgent)&&/; wv\)/.test(navigator.userAgent);
+var SOC=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Barcelona|Threads|TikTok|musical_ly|Line\/|Twitter/i.test(navigator.userAgent);var inApp=!SOC&&/; wv\)|Version\/[\d.]+ Chrome\/[\d.]+ Mobile/.test(navigator.userAgent)&&/; wv\)/.test(navigator.userAgent);
 var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 var standalone=inApp||matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 var a=document.getElementById('xApk');if(standalone||ios){if(a)a.style.display='none';}if(!standalone)b.style.display='block';if(ios&&!standalone)b.textContent='📲 Instalar en iPhone';
@@ -300,5 +302,12 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
 addEventListener('appinstalled',function(){b.style.display='none';});
 b.onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;});}else if(ios){document.getElementById('xHelpIos').style.display='flex';}else{h.style.display='flex';}};})();
 </script>
-</body>
+<script id="x-apk-soc">(function(){var UA=navigator.userAgent;if(!/Android/i.test(UA))return;
+var SOC=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Barcelona|Threads|TikTok|musical_ly|Line\/|Twitter/i.test(UA);if(!SOC)return;
+var APK="https://luezmi.github.io/elegi-tu-agencia/elegi-tu-agencia.apk";
+var INT="intent://luezmi.github.io/elegi-tu-agencia/elegi-tu-agencia.apk#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(APK)+";end";
+function fix(){var as=document.querySelectorAll('a[href$="elegi-tu-agencia.apk"]');for(var i=0;i<as.length;i++){as[i].href=INT;as[i].removeAttribute("download");as[i].removeAttribute("target");}
+var p=document.getElementById("xApk");if(p){p.style.display="block";if(!document.getElementById("xApkHint")){var h=document.createElement("span");h.id="xApkHint";h.style.cssText="display:block;font:500 13px system-ui;color:#555;margin-top:6px";h.textContent="Si no baja, tocá ⋮ arriba a la derecha y elegí \u201cAbrir en Chrome\u201d.";p.appendChild(h);}
+var a=p.querySelector("a");if(a){a.style.cssText="display:inline-block;background:#1f9d45;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font:800 16px system-ui";}}}
+if(document.readyState!="loading")fix();else document.addEventListener("DOMContentLoaded",fix);})();</script></body>
 </html>
