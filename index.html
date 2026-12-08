@@ -95,8 +95,8 @@
       .x-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: opacity .6s ease, transform .6s ease; }
       .x-sky .x-sun { opacity: 0; transform: scale(.6); }
       .x-sky .x-moon { opacity: 1; }
-      .x-open.is-open ~ .x-sky .x-sun { opacity: 1; transform: scale(1); }
-      .x-open.is-open ~ .x-sky .x-moon { opacity: 0; transform: scale(.6); }
+      html.x-day .x-sky .x-sun { opacity: 1; transform: scale(1); }
+      html.x-day .x-sky .x-moon { opacity: 0; transform: scale(.6); }
       .x-sun .rays { transform-origin: 50px 50px; animation: x-spin 14s linear infinite; }
       .x-sun .rays line { animation: x-ray 1.4s ease-in-out infinite; transform-origin: 50px 50px; }
       .x-sun .rays line:nth-child(even) { animation-delay: .7s; }
@@ -247,7 +247,7 @@
         }
       } catch (e) {}
     </script>
-  <script>/* abrir siempre la versión más nueva de cada agencia */
+  <script id="x-daynight">(function(){function f(){var h=+new Intl.DateTimeFormat("en-GB",{timeZone:"America/Argentina/Buenos_Aires",hour:"2-digit",hour12:false}).format(new Date())%24;document.documentElement.classList.toggle("x-day",h>=8&&h<20);}f();setInterval(f,60000);document.addEventListener("visibilitychange",f);})();</script><script>/* abrir siempre la versión más nueva de cada agencia */
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="luezmi.github.io/"]');if(!a||/\.apk$/.test(a.href))return;
 var u=a.href.split("#");u[0]=u[0].replace(/[?&]t=\d+/,"");a.href=u[0]+(u[0].indexOf("?")<0?"?":"&")+"t="+Date.now()+(u[1]?"#"+u[1]:"");},true);
 </script>
