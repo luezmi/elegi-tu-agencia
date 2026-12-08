@@ -89,6 +89,30 @@
       .x-open.is-open i { background: #2ecc71; box-shadow: 0 0 6px 2px rgba(46, 204, 113, 0.8); animation: x-pulse 1.6s ease-in-out infinite; }
       @keyframes x-pulse { 50% { box-shadow: 0 0 2px 1px rgba(46, 204, 113, 0.4); } }
       @media (prefers-reduced-motion: reduce) { .x-open.is-open i { animation: none; } }
+
+      /* sol / luna segun abierto o cerrado */
+      .x-sky { position: absolute; top: 8px; right: 108px; width: 62px; height: 62px; pointer-events: none; font-style: normal; }
+      .x-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: opacity .6s ease, transform .6s ease; }
+      .x-sky .x-sun { opacity: 0; transform: scale(.6); }
+      .x-sky .x-moon { opacity: 1; }
+      .x-open.is-open ~ .x-sky .x-sun { opacity: 1; transform: scale(1); }
+      .x-open.is-open ~ .x-sky .x-moon { opacity: 0; transform: scale(.6); }
+      .x-sun .rays { transform-origin: 50px 50px; animation: x-spin 14s linear infinite; }
+      .x-sun .rays line { animation: x-ray 1.4s ease-in-out infinite; transform-origin: 50px 50px; }
+      .x-sun .rays line:nth-child(even) { animation-delay: .7s; }
+      .x-sun .core { animation: x-glow 2.4s ease-in-out infinite; transform-origin: 50px 50px; }
+      .x-moon .cloud { animation: x-cloud 9s linear infinite; }
+      .x-moon .cloud.c2 { animation-duration: 13s; animation-delay: -6s; }
+      .x-moon .star { animation: x-star 2s ease-in-out infinite; }
+      .x-moon .star.s2 { animation-delay: .8s; } .x-moon .star.s3 { animation-delay: 1.4s; }
+      .x-moon .orb { animation: x-float 4s ease-in-out infinite; }
+      @keyframes x-spin { to { transform: rotate(360deg); } }
+      @keyframes x-ray { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+      @keyframes x-glow { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+      @keyframes x-cloud { 0% { transform: translateX(-70px); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateX(70px); opacity: 0; } }
+      @keyframes x-star { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
+      @keyframes x-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+      @media (prefers-reduced-motion: reduce) { .x-sun .rays, .x-sun .rays line, .x-sun .core, .x-moon .cloud, .x-moon .star, .x-moon .orb { animation: none; } }
     </style>
   <!-- cielo: color segun la hora (Lucas 07/12/2026) -->
 <meta name="theme-color" content="#ffffff" id="sky-theme-color">
@@ -126,7 +150,7 @@
           <ul class="x-list">
             <li>
               <a class="x-agency" href="https://luezmi.github.io/agencia-la-fortuna/" data-ag="fortuna">
-                <b class="x-open" aria-live="polite"><i></i><em>…</em></b>
+                <b class="x-open" aria-live="polite"><i></i><em>…</em></b><i class="x-sky" aria-hidden="true"><svg class="x-sun" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="sg" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#fff7b0"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9f1c"/></radialGradient></defs><g class="rays" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"><line x1="50" y1="6" x2="50" y2="18" transform="rotate(0 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(45 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(90 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(135 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(180 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(225 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(270 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(315 50 50)"/></g><circle class="core" cx="50" cy="50" r="22" fill="url(#sg)" stroke="#ffb703" stroke-width="2" style="filter:drop-shadow(0 0 6px rgba(255,210,63,.9))"/></svg><svg class="x-moon" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="mm"><rect width="100" height="100" fill="#fff"/><circle cx="62" cy="38" r="22" fill="#000"/></mask><radialGradient id="mg" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#f3d77a"/></radialGradient></defs><circle class="star" cx="16" cy="18" r="2" fill="#fff"/><circle class="star s2" cx="86" cy="22" r="1.6" fill="#fff"/><circle class="star s3" cx="80" cy="74" r="1.8" fill="#fff"/><g class="orb"><circle cx="50" cy="48" r="26" fill="url(#mg)" mask="url(#mm)" style="filter:drop-shadow(0 0 6px rgba(255,240,180,.8))"/></g><g class="cloud c1"><g transform="translate(30 58) scale(1)" fill="#eef4fb" opacity=".95"><ellipse cx="0" cy="8" rx="20" ry="9"/><circle cx="-7" cy="3" r="9"/><circle cx="6" cy="0" r="11"/></g></g><g class="cloud c2"><g transform="translate(30 30) scale(0.7)" fill="#eef4fb" opacity=".95"><ellipse cx="0" cy="8" rx="20" ry="9"/><circle cx="-7" cy="3" r="9"/><circle cx="6" cy="0" r="11"/></g></g></svg></i>
                 <strong>Agencia La Fortuna</strong><span>Viamonte 1712 · Recoleta</span>
                 <img class="x-xmas x-xmas--tree" src="xmas_arbol_s.png" alt="Árbol de Navidad" />
               </a>
@@ -134,7 +158,7 @@
             </li>
             <li>
               <a class="x-agency" href="https://luezmi.github.io/colorado-de-la-suerte/" data-ag="colorado">
-                <b class="x-open" aria-live="polite"><i></i><em>…</em></b>
+                <b class="x-open" aria-live="polite"><i></i><em>…</em></b><i class="x-sky" aria-hidden="true"><svg class="x-sun" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="sg" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#fff7b0"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9f1c"/></radialGradient></defs><g class="rays" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"><line x1="50" y1="6" x2="50" y2="18" transform="rotate(0 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(45 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(90 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(135 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(180 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(225 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(270 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(315 50 50)"/></g><circle class="core" cx="50" cy="50" r="22" fill="url(#sg)" stroke="#ffb703" stroke-width="2" style="filter:drop-shadow(0 0 6px rgba(255,210,63,.9))"/></svg><svg class="x-moon" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="mm"><rect width="100" height="100" fill="#fff"/><circle cx="62" cy="38" r="22" fill="#000"/></mask><radialGradient id="mg" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#f3d77a"/></radialGradient></defs><circle class="star" cx="16" cy="18" r="2" fill="#fff"/><circle class="star s2" cx="86" cy="22" r="1.6" fill="#fff"/><circle class="star s3" cx="80" cy="74" r="1.8" fill="#fff"/><g class="orb"><circle cx="50" cy="48" r="26" fill="url(#mg)" mask="url(#mm)" style="filter:drop-shadow(0 0 6px rgba(255,240,180,.8))"/></g><g class="cloud c1"><g transform="translate(30 58) scale(1)" fill="#eef4fb" opacity=".95"><ellipse cx="0" cy="8" rx="20" ry="9"/><circle cx="-7" cy="3" r="9"/><circle cx="6" cy="0" r="11"/></g></g><g class="cloud c2"><g transform="translate(30 30) scale(0.7)" fill="#eef4fb" opacity=".95"><ellipse cx="0" cy="8" rx="20" ry="9"/><circle cx="-7" cy="3" r="9"/><circle cx="6" cy="0" r="11"/></g></g></svg></i>
                 <strong>Agencia El Colorado de la Suerte</strong><span>Solís 176 · Congreso</span>
                 <img class="x-xmas x-xmas--wave" src="xmas_duende_s.png" alt="Duende navideño saludando" />
               </a>
@@ -142,7 +166,7 @@
             </li>
             <li>
               <a class="x-agency" href="https://luezmi.github.io/agencia-venezuela-2793/" data-ag="venezuela">
-                <b class="x-open" aria-live="polite"><i></i><em>…</em></b>
+                <b class="x-open" aria-live="polite"><i></i><em>…</em></b><i class="x-sky" aria-hidden="true"><svg class="x-sun" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="sg" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#fff7b0"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9f1c"/></radialGradient></defs><g class="rays" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"><line x1="50" y1="6" x2="50" y2="18" transform="rotate(0 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(45 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(90 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(135 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(180 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(225 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(270 50 50)"/><line x1="50" y1="6" x2="50" y2="18" transform="rotate(315 50 50)"/></g><circle class="core" cx="50" cy="50" r="22" fill="url(#sg)" stroke="#ffb703" stroke-width="2" style="filter:drop-shadow(0 0 6px rgba(255,210,63,.9))"/></svg><svg class="x-moon" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="mm"><rect width="100" height="100" fill="#fff"/><circle cx="62" cy="38" r="22" fill="#000"/></mask><radialGradient id="mg" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#f3d77a"/></radialGradient></defs><circle class="star" cx="16" cy="18" r="2" fill="#fff"/><circle class="star s2" cx="86" cy="22" r="1.6" fill="#fff"/><circle class="star s3" cx="80" cy="74" r="1.8" fill="#fff"/><g class="orb"><circle cx="50" cy="48" r="26" fill="url(#mg)" mask="url(#mm)" style="filter:drop-shadow(0 0 6px rgba(255,240,180,.8))"/></g><g class="cloud c1"><g transform="translate(30 58) scale(1)" fill="#eef4fb" opacity=".95"><ellipse cx="0" cy="8" rx="20" ry="9"/><circle cx="-7" cy="3" r="9"/><circle cx="6" cy="0" r="11"/></g></g><g class="cloud c2"><g transform="translate(30 30) scale(0.7)" fill="#eef4fb" opacity=".95"><ellipse cx="0" cy="8" rx="20" ry="9"/><circle cx="-7" cy="3" r="9"/><circle cx="6" cy="0" r="11"/></g></g></svg></i>
                 <strong>Agencia La Más Ganadora</strong><span>Venezuela 2793 · Balvanera</span>
                 <img class="x-xmas x-xmas--wave" src="xmas_papanoel_s.png" alt="Papá Noel" />
               </a>
