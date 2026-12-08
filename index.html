@@ -201,9 +201,9 @@
         function nowBA() {
           try {
             var p = {};
-            new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+            new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
               .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-            var d = new Date(Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute));
+            var d = new Date(Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second || 0));
             if (!isNaN(d)) return d;
           } catch (e) {}
           return new Date(Date.now() - 3 * 3600 * 1000);
@@ -223,7 +223,7 @@
         // Línea bajo la dirección: "Feriado", "Abre a las 8/14 hs", "Abre en N min" (última hora).
         // Al terminar el día se borra hasta las 5:00 del día siguiente.
         function abre(ag, o) {
-          var d = nowBA(), k = d.toISOString().slice(0, 10), m = d.getUTCHours() * 60 + d.getUTCMinutes(), dow = d.getUTCDay();
+          var d = nowBA(), k = d.toISOString().slice(0, 10), m = d.getUTCHours() * 60 + d.getUTCMinutes(), dow = d.getUTCDay(), sn = m * 60 + d.getUTCSeconds();
           if (m < 300 && !o) return "";
           var fer = !!FERIADOS[k], ap = null, ci = 1250;
           if (ag === "colorado") {
@@ -232,14 +232,17 @@
             else if (!fer && dow !== 0) { ap = 480; if (COL.last[k] > 1250) ci = COL.last[k]; }
           } else if (!fer && dow !== 0) ap = 480;
           if (o) {
-            var q = ci - m;
+            var qs = ci * 60 - sn, q = Math.ceil(qs / 60);
+            if (qs > 0 && qs < 60) return { t: (qs === 1 ? "Falta 1 seg" : "Faltan " + qs + " seg") + " para cerrar", cd: 2 };
             return (q > 0 && q <= 50) ? { t: (q === 1 ? "Falta 1 min" : "Faltan " + q + " min") + " para cerrar", cd: 2 } : "";
           }
           if (ap === null) return (fer && m < 1250 && ag !== "colorado") ? { t: "Feriado", fer: 1 } : "";
           if (m >= ci) return "";
           if (m < ap) {
             var pre = "";
-            if (ap - m <= 60) return { t: pre + "Abre en " + (ap - m) + " min", cd: 1 };
+            var as = ap * 60 - sn;
+            if (as < 60) return { t: pre + "Abre en " + as + " seg", cd: 1 };
+            if (ap - m <= 60) return { t: pre + "Abre en " + Math.ceil(as / 60) + " min", cd: 1 };
             var h = Math.floor(ap / 60), mi = ap % 60;
             return { t: pre + "Abre a las " + h + (mi ? ":" + (mi < 10 ? "0" : "") + mi : "") + " hs", cd: 1 };
           }
@@ -261,7 +264,7 @@
           try { return Function("return " + m[1])(); } catch (e) { return null; }
         }
         paint();
-        setInterval(paint, 20000);
+        setInterval(paint, 1000);
         try {
           fetch("https://luezmi.github.io/colorado-de-la-suerte/?t=" + Date.now(), { cache: "no-store" })
             .then(function (r) { return r.text(); })
