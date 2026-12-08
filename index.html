@@ -247,7 +247,7 @@
         }
       } catch (e) {}
     </script>
-  <script id="x-daynight">(function(){function f(){var h=+new Intl.DateTimeFormat("en-GB",{timeZone:"America/Argentina/Buenos_Aires",hour:"2-digit",hour12:false}).format(new Date())%24;document.documentElement.classList.toggle("x-day",h>=8&&h<20);}f();setInterval(f,60000);document.addEventListener("visibilitychange",f);})();</script><script>/* abrir siempre la versión más nueva de cada agencia */
+  <script id="x-daynight">(function(){function f(){var h=+new Intl.DateTimeFormat("en-GB",{timeZone:"America/Argentina/Buenos_Aires",hour:"2-digit",hour12:false}).format(new Date())%24;document.documentElement.classList.toggle("x-day",h>=8&&h<19);}f();setInterval(f,60000);document.addEventListener("visibilitychange",f);})();</script><script>/* abrir siempre la versión más nueva de cada agencia */
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="luezmi.github.io/"]');if(!a||/\.apk$/.test(a.href))return;
 var u=a.href.split("#");u[0]=u[0].replace(/[?&]t=\d+/,"");a.href=u[0]+(u[0].indexOf("?")<0?"?":"&")+"t="+Date.now()+(u[1]?"#"+u[1]:"");},true);
 </script>
