@@ -313,6 +313,56 @@ var u=a.href.split("#");u[0]=u[0].replace(/[?&]t=\d+/,"");a.href=u[0]+(u[0].inde
   if(document.body) add(); else document.addEventListener("DOMContentLoaded",add);
 })();
 </script>
+<!-- x-turflive: Lucas 08/12 18:13, el Turfito se actualiza solo con la página abierta y en cada toque de carrera (18:16) -->
+<style>
+#x-turflive-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);background:#0b6b3a;color:#fff;font:600 15px/1.3 system-ui,sans-serif;padding:10px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:9999;transition:transform .35s ease;pointer-events:none;max-width:92vw;text-align:center}
+#x-turflive-toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+<div id="x-turflive-toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var el = document.getElementById("x-carreras-data");
+  if (!el) return;
+  function parse(t) { try { return JSON.parse(t); } catch (e) { return null; } }
+  function count(d) {
+    var n = 0, hs = (d && d.hipodromos) || {};
+    for (var k in hs) { var h = hs[k]; if (h && h.carreras) h.carreras.forEach(function (c) { if (c && c.llegada && c.llegada.length) n++; }); }
+    return n;
+  }
+  function sig(d) { var x = JSON.parse(JSON.stringify(d || {})); delete x.actualizado; return JSON.stringify(x); }
+  var cur = parse(el.textContent), busy = false;
+  var toast = document.getElementById("x-turflive-toast"), tt = null;
+  function show(msg) { toast.textContent = msg; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove("on"); }, 5000); }
+  function check() {
+    if (busy || document.hidden) return; busy = true;
+    fetch("carreras_hoy.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.hipodromos) return;
+        if (sig(d) === sig(cur)) return;
+        var antes = count(cur), ahora = count(d);
+        el.textContent = JSON.stringify(d).replace(/<\//g, "<\\/");
+        cur = d;
+        if (window.__turfRefresh) window.__turfRefresh();
+        if (ahora > antes) show(ahora - antes === 1 ? "🏇 ¡Nuevo resultado cargado!" : "🏇 ¡Nuevos resultados cargados!");
+      })
+      .catch(function () {})
+      .then(function () { busy = false; });
+  }
+  // Lucas 08/12 18:16: cada toque en una carrera (o en un hipódromo) del Turfito trae al instante la última actualización.
+  var lastTap = 0;
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("#turfito button, #turfito .x-tkt__row")) return;
+    var now = Date.now(); if (now - lastTap < 1500) return; lastTap = now;
+    busy = false; check();
+  });
+  setInterval(check, 30000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+  window.addEventListener("focus", check);
+  window.addEventListener("pageshow", check);
+  setTimeout(check, 3000);
+})();
+</script>
 <!-- aviso-actualizar-app -->
 <script>
 (function(){
