@@ -135,7 +135,7 @@
       // Colorado: domingos y feriados con Turfito, según DOMINGO/FERIADO_TURF de su página.
       (function () {
         var FERIADOS = { "2026-12-08": 1 };
-        var COL = { dom: null, fer: null };
+        var COL = { dom: null, fer: null, last: {} };
         function nowBA() {
           try {
             var p = {};
@@ -154,6 +154,8 @@
             if (t && t.fecha === k && t.hipodromo) return m >= hm(t.desde) && m <= hm(t.hasta);
           }
           if (d.getUTCDay() === 0 || FERIADOS[k]) return false;
+          // Colorado (Turfito): abierto hasta la última carrera del día si termina después de las 20:50.
+          if (ag === "colorado" && COL.last[k] > 1250) return m >= 480 && m <= COL.last[k];
           return m >= 480 && m < 1250;
         }
         function paint() {
@@ -177,6 +179,14 @@
             .then(function (h) {
               COL.dom = grab(h, "DOMINGO"); COL.fer = grab(h, "FERIADO_TURF");
               var f = grab(h, "FERIADOS"); if (f) for (var k in f) FERIADOS[k] = 1;
+              try {
+                var j = h.split('id="x-carreras-data">')[1].split("</script>")[0];
+                var hs = (JSON.parse(j) || {}).hipodromos || {};
+                for (var q in hs) {
+                  var x = hs[q]; if (!x || !x.fecha || !x.carreras) continue;
+                  x.carreras.forEach(function (c) { if (c && c.hora) COL.last[x.fecha] = Math.max(COL.last[x.fecha] || -1, hm(c.hora)); });
+                }
+              } catch (e) {}
               paint();
             }).catch(function () {});
         } catch (e) {}
