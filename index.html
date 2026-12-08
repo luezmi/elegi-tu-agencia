@@ -211,15 +211,18 @@
         // Línea bajo la dirección: "Feriado", "Abre a las 8/14 hs", "Abre en N min" (última hora).
         // Al terminar el día se borra hasta las 5:00 del día siguiente.
         function abre(ag, o) {
-          if (o) return "";
           var d = nowBA(), k = d.toISOString().slice(0, 10), m = d.getUTCHours() * 60 + d.getUTCMinutes(), dow = d.getUTCDay();
-          if (m < 300) return "";
+          if (m < 300 && !o) return "";
           var fer = !!FERIADOS[k], ap = null, ci = 1250;
           if (ag === "colorado") {
             var t = dow === 0 ? COL.dom : (fer ? COL.fer : null);
             if (t && t.fecha === k && t.hipodromo) { ap = hm(t.desde); ci = hm(t.hasta); }
             else if (!fer && dow !== 0) { ap = 480; if (COL.last[k] > 1250) ci = COL.last[k]; }
           } else if (!fer && dow !== 0) ap = 480;
+          if (o) {
+            var q = ci - m;
+            return (q > 0 && q <= 50) ? { t: (q === 1 ? "Falta 1 min" : "Faltan " + q + " min") + " para cerrar", cd: 1 } : "";
+          }
           if (ap === null) return (fer && m < 1250) ? "Feriado" : "";
           if (m >= ci) return "";
           if (m < ap) {
