@@ -190,6 +190,10 @@ html.x-rain .x-sky .x-rcloud{opacity:1;transform:scale(1)}html.x-rain .x-herosky
 .x-rcloud .dr{animation:x-drip .9s linear infinite}.x-rcloud .dr.d2{animation-delay:-.3s}.x-rcloud .dr.d3{animation-delay:-.6s}.x-rcloud .dr.d4{animation-delay:-.15s}
 @keyframes x-drip{0%{transform:translate(0,-8px);opacity:0}20%{opacity:1}75%{opacity:1}100%{transform:translate(-4px,22px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.x-rcloud .dr{animation:none;opacity:.9}html.x-storm .x-rcloud .bolt{animation:none;opacity:.9}}
+/* Lucas 09/12/2026 20:02: Venezuela y Colorado tienen tema oscuro con !important que tapaba noche y lluvia; mas especificidad */
+html.x-night[data-theme],html.x-rain[data-theme],html.x-night[data-theme] body,html.x-rain[data-theme] body,html.x-night[data-theme] body>.page,html.x-rain[data-theme] body>.page,html.x-night[data-theme] .page,html.x-rain[data-theme] .page,html.x-night[data-theme] .page>.main,html.x-rain[data-theme] .page>.main,html.x-night[data-theme] .main,html.x-rain[data-theme] .main,html.x-night[data-theme] .page>.foot,html.x-rain[data-theme] .page>.foot,html.x-night[data-theme] .foot,html.x-rain[data-theme] .foot,html.x-night[data-theme] .main>.section:not(#turfito),html.x-rain[data-theme] .main>.section:not(#turfito){background-color:transparent!important;background-image:none!important}
+html.x-night[data-theme]{background-color:#020308!important}
+html.x-rain.x-night[data-theme]{background-color:#111a28!important}
 </style>
 <script>
 (function(){
