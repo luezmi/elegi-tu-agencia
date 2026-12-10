@@ -505,6 +505,7 @@ var u=a.href.split("#");u[0]=u[0].replace(/[?&]t=\d+/,"");a.href=u[0]+(u[0].inde
   // [selector, atributo, archivo de día (contiene), archivo dormido, atributos extra de noche]
   var R=[
     [".x-cat image","href","gato_maneki","gato_dormido.webp?v=2",{x:"182.96",y:"24.84",width:"82.23",height:"163.16"}],
+    [".x-cat foreignObject img","src","gato_maneki","gato_dormido.webp?v=2",null],
     ["img.x-duende","src","duende_anim","duende_dormido.webp?v=2",null],
     ["img.x-santa","src","noel3d","noel_dormido.webp?v=2",null],
     ["img.x-xmas","src","xmas_duende_s","duende_dormido_s.webp?v=2",null],
@@ -524,6 +525,10 @@ var u=a.href.split("#");u[0]=u[0].replace(/[?&]t=\d+/,"");a.href=u[0]+(u[0].inde
       });
     });
   }
+  // 09/12 22:05: el gato de La Fortuna ahora va en <foreignObject><img>; de noche se agranda el cuadro como el dormido original
+  var _ap=apply; apply=function(){_ap();var n=isNight();Array.prototype.forEach.call(document.querySelectorAll(".x-cat foreignObject"),function(fo){
+    if(!fo.__xd)fo.__xd={x:fo.getAttribute("x"),y:fo.getAttribute("y"),width:fo.getAttribute("width"),height:fo.getAttribute("height")};
+    var w=n?{x:"182.96",y:"24.84",width:"82.23",height:"163.16"}:fo.__xd;for(var k in w)fo.setAttribute(k,w[k]);});};
   apply(); setInterval(apply,30000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)apply();});
 })();
